@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315b48"><meta name="description" content="A Laço aproxima associações caninas de pessoas que querem ajudar.">
+  <title>Laço — uma rede para cada cão</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <section id="authView" class="auth-shell">
+    <div class="auth-aside"><div class="brand light"><span>✳</span> laço</div><div class="aside-copy"><div class="eyebrow">UMA REDE PARA CADA CÃO</div><h1>Pequenos gestos.<br>Grandes laços.</h1><p>Encontra associações perto de ti, conhece os cães e descobre como ajudar.</p><div class="paw">🐾</div></div><div class="aside-foot">Feita para ligar quem pode ajudar a quem precisa.</div></div>
+    <main class="auth-main"><div class="auth-card"><div class="brand"><span>✳</span> laço</div><div class="eyebrow" id="authEyebrow">BEM-VINDA À COMUNIDADE</div><h2 id="authTitle">Entra na Laço</h2><p class="muted" id="authIntro">Usa o teu email para entrar ou criar uma conta.</p>
+      <div id="signupFields" class="hidden"><label>O teu nome<input id="fullName" autocomplete="name" placeholder="Nome"></label><div class="role-switch"><button type="button" class="role-option active" data-role="person">Quero ajudar</button><button type="button" class="role-option" data-role="association">Sou associação</button></div><label id="associationNameWrap" class="hidden">Nome da associação<input id="associationName" placeholder="Associação"></label></div>
+      <form id="authForm"><label>Email<input id="email" type="email" autocomplete="email" required placeholder="tu@exemplo.pt"></label><label>Palavra-passe<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Pelo menos 8 caracteres"></label><button id="authSubmit" class="button primary wide" type="submit">Iniciar sessão</button></form>
+      <button id="authToggle" class="text-button">Ainda não tens conta? Criar conta</button><p id="configNotice" class="notice hidden">A ligação à base de dados ainda não está configurada. Preenche <code>config.js</code> e instala o esquema SQL do projeto.</p><p id="authMessage" class="form-message" role="status"></p>
+      <p class="privacy-note">Quando enviares um pedido, a associação desse cão poderá ver o teu nome, email e mensagem para te responder.</p>
+    </div></main>
+  </section>
+
+  <div id="appView" class="hidden">
+    <header class="topbar"><a class="brand" href="#top"><span>✳</span> laço</a><nav id="mainNav"></nav><div class="top-account"><span id="userLabel"></span><button id="logoutButton" class="avatar" aria-label="Terminar sessão">↗</button></div></header>
+    <main id="appMain" class="page"></main>
+  </div>
+
+  <dialog id="dogDialog"><form id="dogForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">PERFIL DO CÃO</div><h2 id="dogDialogTitle">Adicionar cão</h2></div><button type="button" class="icon-button" data-close="dogDialog" aria-label="Fechar">×</button></div><input type="hidden" id="dogId"><label>Nome<input id="dogName" required maxlength="80" placeholder="Ex.: Bento"></label><label>Raça e idade<input id="dogDetails" maxlength="140" placeholder="Ex.: Podengo · 3 anos"></label><label>Como pode ser ajudado?<input id="dogHelp" required maxlength="160" placeholder="Ex.: Passeios ao fim da tarde"></label><button class="button primary wide" type="submit">Guardar perfil</button></form></dialog>
+  <dialog id="requestDialog"><form id="requestForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">UM NOVO LAÇO</div><h2 id="requestTitle">Enviar pedido</h2></div><button type="button" class="icon-button" data-close="requestDialog" aria-label="Fechar">×</button></div><input type="hidden" id="requestDogId"><p id="requestIntro" class="muted"></p><label>Mensagem para a associação<textarea id="requestMessage" required maxlength="1200" rows="5" placeholder="Conta como podes ajudar…"></textarea></label><button class="button primary wide" type="submit">Enviar pedido</button></form></dialog>
+  <script src="config.js"></script><script type="module" src="app.js"></script>
+</body></html>
